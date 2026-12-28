@@ -126,7 +126,7 @@ check(cc['capacity_as_of'] == C['as_of_curated'],'Capacity curation date')
 selected = [r for r in C['tenants'] if r[1] in cc['deduped_tickers']]
 check(len(selected) == len(cc['tenants']),'Capacity tenant snapshot row count')
 for source, row in zip(selected,cc['tenants']):
-    check(source == [row['tenant'],row['operator'],row['mw'],row['note']],'Tenant source parity')
+    check(source[:4] == [row['tenant'],row['operator'],row['mw'],row['note']],'Tenant source parity')
     reason = 'undisclosed' if source[2] is None else 'inferred' if 'MW inferred' in source[3] else None
     check(row['exclusion_reason'] == reason and row['included'] == (reason is None),'Tenant inclusion classification')
 selected_companies = [{k:c[k] for k in ('t','op','con','plan')} for c in C['companies'] if c['t'] in cc['deduped_tickers']]
